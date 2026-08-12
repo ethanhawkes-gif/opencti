@@ -1004,6 +1004,7 @@
   "Subject public key modulus": "Модуль открытого ключа субъекта",
   "Submission date": "Дата представления",
   "SWID": "SWID",
+  "Sync workflow status by name": "Синхронизация статуса рабочего процесса по имени",
   "Synchronized": "Синхронизированный",
   "Tags": "Теги",
   "Target entity": "Целевая организация",

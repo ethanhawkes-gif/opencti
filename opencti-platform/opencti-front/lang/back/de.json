@@ -1004,6 +1004,7 @@
   "Subject public key modulus": "Betreff öffentlicher Schlüsselmodul",
   "Submission date": "Datum der Einreichung",
   "SWID": "SWID",
+  "Sync workflow status by name": "Status des Synchronisierungs-Workflows nach Name synchronisieren",
   "Synchronized": "Synchronisiert",
   "Tags": "Tags",
   "Target entity": "Ziel-Entität",
