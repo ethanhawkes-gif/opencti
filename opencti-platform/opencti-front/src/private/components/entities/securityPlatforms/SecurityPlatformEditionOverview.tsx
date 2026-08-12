@@ -336,6 +336,16 @@ export default createFragmentContainer(SecurityPlatformEditionOverview, {
           color
         }
       }
+      workflowInstance {
+        currentStatus {
+          id
+          template {
+            id
+            name
+            color
+          }
+        }
+      }
       workflowEnabled
     }
   `,

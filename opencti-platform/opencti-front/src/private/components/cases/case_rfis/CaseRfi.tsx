@@ -78,6 +78,16 @@ const caseRfiFragment = graphql`
         color
       }
     }
+    workflowInstance {
+      id
+      currentStatus {
+        template {
+          id
+          name
+          color
+        }
+      }
+    }
     workflowEnabled
     revoked
     x_opencti_request_access

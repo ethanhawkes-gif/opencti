@@ -538,6 +538,16 @@ const IndicatorEditionOverview = createFragmentContainer(
             color
           }
         }
+        workflowInstance {
+          currentStatus {
+            id
+            template {
+              id
+              name
+              color
+            }
+          }
+        }
         workflowEnabled
       }
     `,
