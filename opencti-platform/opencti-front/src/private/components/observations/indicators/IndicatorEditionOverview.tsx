@@ -539,8 +539,8 @@ const IndicatorEditionOverview = createFragmentContainer(
           }
         }
         workflowInstance {
+          id
           currentStatus {
-            id
             template {
               id
               name

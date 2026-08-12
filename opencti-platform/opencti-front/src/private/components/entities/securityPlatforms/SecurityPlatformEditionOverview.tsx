@@ -337,8 +337,8 @@ export default createFragmentContainer(SecurityPlatformEditionOverview, {
         }
       }
       workflowInstance {
+        id
         currentStatus {
-          id
           template {
             id
             name

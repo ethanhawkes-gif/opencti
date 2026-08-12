@@ -138,7 +138,7 @@ const CaseRfis: FunctionComponent<CaseRfisProps> = () => {
   const { t_i18n } = useFormatter();
   const { setTitle } = useConnectedDocumentModifier();
   setTitle(t_i18n('Requests for Information | Cases'));
-  const { platformModuleHelpers: { isRuntimeFieldEnable } } = useAuth();
+  const { platformModuleHelpers: { isRuntimeFieldEnable, isFeatureEnable } } = useAuth();
 
   const initialValues = {
     searchTerm: '',
@@ -166,6 +166,7 @@ const CaseRfis: FunctionComponent<CaseRfisProps> = () => {
   );
 
   const isRuntimeSort = isRuntimeFieldEnable() ?? false;
+  const isWorkflowInstanceEnabled = isFeatureEnable('ENTITIES_WORKFLOW');
   const dataColumns = {
     name: {
       label: 'Name',
@@ -183,7 +184,7 @@ const CaseRfis: FunctionComponent<CaseRfisProps> = () => {
     created: {
       percentWidth: 9,
     },
-    x_opencti_workflow_id: {},
+    ...(isWorkflowInstanceEnabled ? { workflowInstance: {} } : { x_opencti_workflow_id: {} }),
     objectMarking: {
       isSortable: isRuntimeSort,
     },

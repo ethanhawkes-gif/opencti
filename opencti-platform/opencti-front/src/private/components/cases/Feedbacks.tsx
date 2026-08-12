@@ -137,7 +137,7 @@ const Feedbacks: FunctionComponent<FeedbacksProps> = () => {
   const { setTitle } = useConnectedDocumentModifier();
   setTitle(t_i18n('Feedbacks | Cases'));
   const {
-    platformModuleHelpers: { isRuntimeFieldEnable },
+    platformModuleHelpers: { isRuntimeFieldEnable, isFeatureEnable },
   } = useAuth();
 
   const initialValues = {
@@ -156,6 +156,7 @@ const Feedbacks: FunctionComponent<FeedbacksProps> = () => {
     filters,
   } = viewStorage;
   const isRuntimeSort = isRuntimeFieldEnable() ?? false;
+  const isWorkflowInstanceEnabled = isFeatureEnable('ENTITIES_WORKFLOW');
   const dataColumns: DataTableProps['dataColumns'] = {
     name: {},
     rating: {},
@@ -169,7 +170,7 @@ const Feedbacks: FunctionComponent<FeedbacksProps> = () => {
     created: {
       percentWidth: 10,
     },
-    x_opencti_workflow_id: {},
+    ...(isWorkflowInstanceEnabled ? { workflowInstance: {} } : { x_opencti_workflow_id: {} }),
     objectMarking: {
       isSortable: isRuntimeSort,
     },
